@@ -4,11 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: portfolio
-    volumes:
-      - .:/portfolio
-    ports:
-      - "8080:8080"
-    env_file: 
+    restart: unless-stopped
+    expose:
+      - "8080"
+    env_file:
       - .env
 
 networks:
