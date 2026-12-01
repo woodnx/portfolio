@@ -1,4 +1,4 @@
-import yaml from "js-yaml";
+import { load } from "js-yaml";
 import raw from "./chronicles.yaml?raw";
 
 export interface Chronicle {
@@ -24,7 +24,7 @@ function isChronicle(obj: any): obj is Chronicle {
   );
 }
 
-const loaded = yaml.load(raw);
+const loaded = load(raw);
 if (!Array.isArray(loaded) || !loaded.every(isChronicle)) {
   throw new Error("Invalid chronicles data structure");
 }

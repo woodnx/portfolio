@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import yaml from "js-yaml";
+import { dump } from "js-yaml";
 import { customAlphabet } from "nanoid";
 import { Command, Option } from "commander";
 
@@ -29,7 +29,7 @@ if (!fs.existsSync(directory)) {
   fs.mkdirSync(directory, { recursive: true });
 }
 
-const frontmatterYAML = yaml.dump(frontmatter);
+const frontmatterYAML = dump(frontmatter);
 const markdownContent = `---\n${frontmatterYAML}---\n\n`;
 
 // ファイル名の決定・ファイルの保存

@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 
 interface Props {
   title: string;
-  image: ImageMetadata;
+  image: ImageMetadata | string;
   description?: string;
   id: string;
   tags?: string[];
@@ -15,12 +15,21 @@ const { title, description, image, id } = Astro.props;
 <div class="relative rounded-2xl">
   <a href={`/works/${id}`}>
     <figure>
-      <Image
-        src={image}
-        alt=""
-        inferSize
-        class="rounded-2xl object-cover aspect-square"
-      />
+      {typeof image === "string" ? (
+        <img
+          src={image}
+          alt=""
+          width="480"
+          height="360"
+          class="rounded-2xl object-cover aspect-square"
+        />
+      ) : (
+        <Image
+          src={image}
+          alt=""
+          class="rounded-2xl object-cover aspect-square"
+        />
+      )}
     </figure>
     <div
       class="absolute flex flex-col justify-end p-3 pt-2 w-full h-1/3 left-0 bottom-0 bg-neutral-500 text-white opacity-0 hover:opacity-100 rounded-b-2xl"
