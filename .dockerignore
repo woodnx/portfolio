@@ -1,0 +1,32 @@
+# Dependencies
+node_modules
+**/node_modules
+.pnpm-store
+
+# Build artifacts
+dist
+.astro
+.cache
+coverage
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# Git
+.github
+
+# Editor
+.vscode
+.idea
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

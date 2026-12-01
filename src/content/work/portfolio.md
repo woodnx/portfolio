@@ -81,7 +81,7 @@ Zennのように、コマンドから記事のテンプレートを自動作成�
 ```typescript title="generate-new-post.ts"
 import fs from 'fs';
 import path from 'path';
-import yaml from 'js-yaml';
+import { dump } from 'js-yaml';
 import { customAlphabet } from 'nanoid';
 
 const directory = './src/content/post';
@@ -97,7 +97,7 @@ if (!fs.existsSync(directory)) {
   fs.mkdirSync(directory, { recursive: true });
 }
 
-const frontmatterYAML = yaml.dump(frontmatter);
+const frontmatterYAML = dump(frontmatter);
 const markdownContent = `---\n${frontmatterYAML}---\n\n`;
 
 const hash = nanoid();

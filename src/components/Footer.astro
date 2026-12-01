@@ -1,13 +1,20 @@
 ---
-import { execSync } from "child_process";
+import { execFileSync } from "node:child_process";
 import dayjs from "dayjs";
 
 interface Props {
   class?: string;
 }
 
-const result = execSync('git log -1 --pretty="format:%cI"');
-const lastModified = dayjs(result.toString()).format("YYYY/MM/DD");
+let lastModified: string | undefined;
+try {
+  const result = execFileSync("git", ["log", "-1", "--pretty=format:%cI"]);
+  if (result.length > 0) {
+    lastModified = dayjs(result.toString()).format("YYYY/MM/DD");
+  }
+} catch {
+  // Git history is unavailable in builds without .git (such as Docker).
+}
 
 const { class: className } = Astro.props;
 ---
@@ -20,5 +27,5 @@ const { class: className } = Astro.props;
 >
   <span>Powered by Astro</span>
   <span>© 2025 woodnx.com</span>
-  <span>Last modified: {lastModified}</span>
+  {lastModified && <span>Last modified: {lastModified}</span>}
 </footer>
