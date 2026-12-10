@@ -38,7 +38,7 @@
     "tailwindcss": "^4.3.5",
     "textlint-plugin-mdx": "^1.1.0",
     "tocbot": "^4.36.8",
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@iconify-json/devicon": "^1.2.86",
